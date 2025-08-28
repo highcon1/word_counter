@@ -1,0 +1,33 @@
+Algorithm word_counter;
+
+VAR
+    length, words, vowels : INTEGER;
+    ch : CHAR;
+
+BEGIN
+    length := 0;
+    words := 1;          { assume at least one word before the period }
+    vowels := 0;
+
+    READ(ch);
+    WHILE ch <> '.' DO
+    BEGIN
+        length := length + 1;
+
+        IF ch = ' ' THEN
+            words := words + 1;
+
+        IF (ch = 'a') OR (ch = 'e') OR (ch = 'i') OR (ch = 'o') OR (ch = 'u')
+           OR (ch = 'A') OR (ch = 'E') OR (ch = 'I') OR (ch = 'O') OR (ch = 'U') THEN
+            vowels := vowels + 1;
+
+        READ(ch);
+    END;
+
+    { include the period in length }
+    length := length + 1;
+
+    WRITE('Length of sentence = ', length);
+    WRITE('Number of words = ', words);
+    WRITE('Number of vowels = ', vowels);
+END.
